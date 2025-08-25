@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root{
+    --branco-principal:white;
+    --cinza-secundario:#C0C0C0;
+    --botao-azul:#167BF7;
+    --cor-de-fundo:#00030C;
+    --font-principal:'Inter';
+    --botao-azul-efeito:#3c80d3;
+}
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+background-color: var(--cor-de-fundo);
+    color: var(--branco-principal);
+    font-family: var(--font-principal);
+    font-size:  16px;
+    font-weight: 400;
+}
+.principal{
+    background-image: url("img/Background.png");/*Foi colocado aqui devido a atenção que a imagem vai ter no site*/
+    background-repeat: no-repeat;
+    background-size: contain;
+    align-items: center;
+    text-align: center;
+}
+.container{ /*Essa clase tem o intuito prencher a tela inteira.
+    Danco a entender que são varios containers separados um do outro*/
+    height: 100vh;
+    display: grid; /*Funciona dividindo o espaço em colunas e linhas, como uma grade invisível,*/
+    grid-template-columns: 50% 50%;/* define a estrutura de colunas de um layout em grid
+o Valor 50% fez com que a tela ficasse na metade, dividido na vertical.*/
+    
+}
+.container_titulo{
+    font-size: 28px;
+    font-weight: 700;
+}
+.container_caixa{
+    margin: 0 6em;
+}
+.container_imagem{
+    margin: 1em 0 2em 0;
+}
+.container_botao{
+    border-radius:7px ;
+    background-color:var(--botao-azul);
+    padding: 1em;
+    color: var(--branco-principal);
+    display: block; /*Faz com que o elemento ocupe toda a largura disponível*/
+    text-decoration: none;
+    margin-bottom:  1em;/*Espaçamento entre os botões*/
+
+}
+.botao_secundario{
+    background-color:transparent ;
+    border:2px solid var(--branco-principal ); /*2px tamanho da bordar, solid: linha solida, cor branco da linha*/
+}
+.container_aviso{
+    font-size: 12px;
+    color: var(--cinza-secundario);
+}
+
+.secundario_imagem{
+    width: 80%;
+
+}
+.secundario{
+    align-items: center;
+    margin: 0 10em;
+}
+.descricao_titulo{
+    font-weight: 700;
+    font-size: 48px;
+    margin-bottom: 0.2em;
+}
+.descricao_texto{
+    color: var(--cinza-secundario);
+}
+.secundario_botao{
+    display:inline-block;/*Melhor tag para fechar botão e o tornando um quadrado,transfoma o elemento em linha, ocupando o espaçdo dele. */
+    margin-top: 1em;
+}
+
+.container_descricao{
+    padding: 1.9em;
+}
+.dispositivos{
+    text-align: center;
+}
+.dispositivos_titulo{
+    font-size: 48px;
+    color: var(--branco-principal);
+}
+.dispositivos_lista{
+    margin: 5em 0;/* Foi colocado primeiro valor 5em pois o primeiro valor é referente a margem de cima e embaixo,
+ ja o segundo valor referencia a margem da esquerda e direita*/
+    display: flex; /*Como o conteudo estava como lista,
+ um abaixo do outro, colocando o display flex ele fica dá forma normal, que seria um conteudo horizontal*/
+justify-content: center;
+list-style-type:none;  /* Essa é o tipo de estilo da lista, e coloquei NONE,
+ pois eu não quero nenhum tipo de estilo na nossa lista */
+}
+.lista_item{
+    font-size: 32px;
+    color: var(--branco-principal);
+}
+.rodape{
+    text-align: center; /*Com esse código consegui colocar o rodape centralizado, */
+    margin: 5em 3em;
+}
+
+.rodape_lista{
+    display: flex;
+    justify-content: center;
+    margin: 02em ;
+    list-style-type: none;
+
+}   
+.lista_link a{
+    text-decoration: none;
+    color: var(--branco-principal);
+    margin-left:1em;
+      justify-content: center;
+
+}
+.rodape_texto{
+    margin: 1em 0;
+    color: var(--cinza-secundario);
+    font-size: 14px;
+}
+.lista_link a:hover{
+    color: var(--botao-azul);
+}
+.lista_link a:active{ /*Ação pra quando o botão clicar, ele trocar de cor*/
+    color: #06ad03;
+}
+.container_botao:hover{
+    background-color: var(--botao-azul-efeito);/*troca a cor quando eu passo o mouse*/
+    color: var(--cor-de-fundo);/*troca a cor da fonte quando passa o mouse*/
+}
+@media screen and (max-width:768px){
+    .container{
+        display: block;
+        background-image: none;
+
+    }
+    .container_imagem{
+    width: 50vw; /*ajustando a imagem com a tela*/
+    }
+    .container_caixa{
+        margin: 2em 2em;/*ajustando a caixa de texto com a imagem , assim ficando */
+    }
+    .secundario{
+        margin: 0%; /* Margim muito grande*/
+        text-align: center; /*centralizando o texto*/
+    }
+    .secundario_imagem{
+        width: 50vw; /*Colocando um tamanho menor a imagem para ficar mais armoniozo*/
+    }
+    .dispositivos_lista{
+        display:block; /*colocar em blocos verticais*/
+    }
+    .rodape_lista{
+        display: block;
+        
+    }
+}
